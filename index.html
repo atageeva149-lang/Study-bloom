@@ -3,109 +3,253 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f6">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff8fb">
 <title>Study Bloom</title>
 <style>
-:root{--pink:#ed8db5;--light:#fff0f6;--dark:#75445d;--white:#fff;--purple:#eee8ff}
+:root{
+ --pink:#e99aba;--pink2:#f8dce9;--bg:#fff9fc;
+ --text:#554451;--muted:#a58e9c;--line:#f1e5eb;
+ --purple:#eeeaff;--green:#e8f4ec;--yellow:#fff3dc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fff8fb;color:var(--dark);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:22px 18px 15px;background:linear-gradient(135deg,#ffe2ef,#f4eaff);border-radius:0 0 25px 25px}
-header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0;color:#9c7188}
-main{padding:15px 14px 100px;max-width:650px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f5dce8;display:flex;overflow-x:auto;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;min-width:65px;border:0;background:none;color:#a27c91;font-size:11px;padding:7px 2px}
-nav button span{display:block;font-size:20px;margin-bottom:3px}
-nav button.active{color:#dc6f9e;font-weight:700}
-.card{background:white;border:1px solid #f5e1eb;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #e9b9ce18}
-h2{font-size:21px;margin:5px 0 15px}
-h3{font-size:16px;margin:0 0 10px}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #efd6e2;border-radius:12px;background:#fffafd;color:#75445d;font:inherit}
-textarea{min-height:75px;resize:vertical}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.primary{border:0;border-radius:12px;padding:12px 16px;background:var(--pink);color:white;font-weight:650;margin-top:7px}
-.secondary{border:0;border-radius:10px;padding:8px 11px;background:var(--light);color:var(--dark)}
-.delete{border:0;background:#fff0f0;color:#bb6674;border-radius:9px;padding:7px 10px}
-.item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f7e9ef}
-.item:last-child{border-bottom:0}
-.item small{display:block;color:#a17f91;margin-top:4px}
-.muted{color:#a17f91;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{background:var(--light);border-radius:14px;padding:13px}
-.stat b{font-size:22px;display:block}
-.hidden{display:none!important}
-.tag{display:inline-block;background:var(--purple);padding:4px 8px;border-radius:8px;font-size:12px}
+header{padding:22px 20px 16px;display:flex;align-items:center;
+ justify-content:space-between}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.7px}
+.brand span{color:var(--pink)}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.header-icon{width:42px;height:42px;border-radius:15px;
+ background:white;border:1px solid var(--line);font-size:19px}
+main{max-width:680px;margin:auto;padding:0 16px 110px}
+h1{font-size:25px;letter-spacing:-.6px;margin:8px 0}
+h2{font-size:20px;margin:5px 0 15px;letter-spacing:-.4px}
+h3{font-size:15px;margin:0}
+p{line-height:1.45}
+.muted{color:var(--muted);font-size:12px}
+.card{background:white;border:1px solid var(--line);
+ border-radius:20px;padding:16px;margin:12px 0;
+ box-shadow:0 4px 16px #b9819b0a}
+.hero{background:linear-gradient(130deg,#fce8f0,#f6efff);
+ border:0;padding:19px}
+.hero .date{font-size:12px;color:#987b8d}
+.hero h1{font-size:25px;margin:7px 0}
+.hero p{font-size:13px;color:#987b8d;margin:0}
+.section-head{display:flex;align-items:center;
+ justify-content:space-between;margin:22px 2px 8px}
+.section-head h3{font-size:16px}
+.link{border:0;background:none;color:#d47fa2;font-size:12px}
+.primary{border:0;border-radius:13px;background:var(--pink);
+ color:white;padding:12px 16px;font-weight:650}
+.add{width:37px;height:37px;border:0;border-radius:13px;
+ background:var(--pink2);color:#bd6d92;font-size:23px}
+.soft{background:var(--bg);border:1px solid var(--line);
+ color:var(--text);border-radius:11px;padding:8px 11px}
+.danger{background:#fff0f1;color:#c66d7a;border:0;
+ border-radius:10px;padding:8px 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:white;border:1px solid var(--line);
+ border-radius:17px;padding:14px}
+.stat strong{font-size:23px;display:block;margin:5px 0}
+.stat span{font-size:11px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);
+ gap:4px;text-align:center}
+.cal-day{font-size:11px;color:var(--muted);padding:7px 0}
+.cal-date{border:0;background:none;color:var(--text);
+ min-height:37px;border-radius:12px;position:relative;font-size:13px}
+.cal-date.today{background:var(--pink2);font-weight:750}
+.cal-date.selected{background:var(--pink);color:white}
+.cal-date.marked:after{content:"";position:absolute;bottom:3px;
+ left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;
+ background:#d77e9f}
+.cal-date.selected:after{background:white}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.week button{border:1px solid var(--line);background:white;
+ border-radius:12px;padding:9px 2px;color:var(--muted);font-size:11px}
+.week button b{display:block;color:var(--text);font-size:14px;margin-top:5px}
+.week button.active{background:var(--pink2);border-color:var(--pink2)}
+.entry{padding:13px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0;padding-bottom:0}
+.entry-title{font-size:14px;font-weight:650}
+.entry-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pink);flex:none}
+.entry-main{display:flex;gap:10px;align-items:flex-start}
+.entry-actions{display:flex;gap:5px}
+.entry-actions button{font-size:12px}
+.pill{display:inline-block;padding:5px 9px;border-radius:9px;
+ background:var(--pink2);font-size:10px;color:#b66d8d}
+.pill.green{background:var(--green);color:#668d71}
+.pill.yellow{background:var(--yellow);color:#a1814b}
+.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:13px}
+.empty div{font-size:27px;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;
+ background:#ffffffed;backdrop-filter:blur(16px);
+ border-top:1px solid var(--line);display:flex;justify-content:space-around;
+ padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-width:0;flex:1;
+ color:#a995a1;font-size:9px;padding:4px 0}
+nav button .ico{font-size:20px;display:block;margin-bottom:3px}
+nav button.active{color:#d77fa2;font-weight:750}
+.modal-bg{position:fixed;inset:0;background:#39243266;z-index:20;
+ display:none;align-items:flex-end;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:25px 25px 0 0;
+ padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+ width:100%;max-width:600px;max-height:88vh;overflow:auto;
+ animation:rise .22s ease}
+@keyframes rise{from{transform:translateY(25px);opacity:.5}to{transform:none;opacity:1}}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.close{border:0;background:var(--bg);border-radius:50%;width:34px;height:34px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;
+ border:1px solid var(--line);background:#fffafd;color:var(--text);outline:none}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+.form-actions{display:flex;gap:8px;margin-top:17px}
+.form-actions button{flex:1}
+.progress{height:7px;background:#f5eaf0;border-radius:10px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:var(--pink);border-radius:10px}
+.search{margin-bottom:10px}
+@media(min-width:650px){main{padding-top:8px}.modal-bg{align-items:center}.modal{border-radius:24px}}
 </style>
 </head>
 <body>
 <header>
-<h1>🌸 Study Bloom</h1>
-<p>Твоя учёба — в порядке и гармонии</p>
+ <div><div class="brand">study <span>bloom.</span></div>
+ <div class="sub">Твой уютный учебный планер</div></div>
+ <button class="header-icon" onclick="go('notes')">✎</button>
 </header>
 <main id="app"></main>
 <nav id="nav"></nav>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-top"><h2 id="modalTitle">Добавить</h2>
+   <button class="close" onclick="closeModal()">✕</button></div>
+  <form id="editForm"><div id="formFields"></div>
+   <div class="form-actions">
+    <button type="button" class="soft" onclick="closeModal()">Отмена</button>
+    <button type="submit" class="primary">Сохранить</button>
+   </div>
+  </form>
+ </div>
+</div>
 <script>
-const sections=[
-["home","🏠","Главная"],["schedule","📚","Пары"],["tasks","📝","Задания"],
-["notes","💗","Заметки"],["exams","🎓","Контрольные"],["grades","⭐","Оценки"],
-["tracker","🌷","Трекер"],["calendar","📅","Календарь"],["bus","🚌","Автобус"]
-];
-const defaults={schedule:[],tasks:[],notes:[],exams:[],grades:[],tracker:[],calendar:[],bus:[]};
+const KEY="studyBloomData";
+const emptyData={schedule:[],tasks:[],notes:[],exams:[],grades:[],tracker:[],calendar:[],bus:[]};
 let data;
-try{data=JSON.parse(localStorage.getItem("studyBloomData"))||defaults}catch(e){data=defaults}
-Object.keys(defaults).forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
-let page="home";
-const app=document.getElementById("app");
-const nav=document.getElementById("nav");
-const today=()=>new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem("studyBloomData",JSON.stringify(data));render()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function field(label,name,type="text",required=true){
-return `<label class="muted">${label}</label><input name="${name}" type="${type}" ${required?"required":""}>`;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}
+Object.keys(emptyData).forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
+let page="home",selectedDate=localDate(),monthCursor=new Date(),selectedWeekDay=weekday(selectedDate),editState=null;
+const days=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
+const shortDays=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const navItems=[["home","⌂","Главная"],["schedule","▦","Расписание"],["tasks","✓","Задания"],["exams","◇","События"],["grades","☆","Оценки"],["more","•••","Ещё"]];
+function localDate(d=new Date()){let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`}
+function weekday(date){let d=new Date(date+"T12:00:00").getDay();return (d+6)%7}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function monthName(d){return d.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}
+function dateText(s){if(!s)return "";let d=new Date(s+"T12:00:00");return d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}
+function allEvents(date){return [...data.schedule.filter(x=>x.date===date||(!x.date&&x.day===weekday(date))),...data.tasks.filter(x=>x.date===date&&!x.done),...data.exams.filter(x=>x.date===date),...data.calendar.filter(x=>x.date===date)]}
+function calendarHTML(){
+ let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7;
+ let count=new Date(y,m+1,0).getDate();
+ let marks=new Set([...data.schedule.map(x=>x.date),...data.tasks.map(x=>x.date),...data.exams.map(x=>x.date),...data.calendar.map(x=>x.date)].filter(Boolean));
+ return `<div class="card"><div class="row"><button class="soft" onclick="changeMonth(-1)">‹</button><b style="text-transform:capitalize">${monthName(monthCursor)}</b><button class="soft" onclick="changeMonth(1)">›</button></div><div class="calendar" style="margin-top:12px">${shortDays.map(d=>`<div class="cal-day">${d}</div>`).join("")}${Array.from({length:offset},()=>'<span></span>').join("")}${Array.from({length:count},(_,i)=>{let n=i+1,s=`${y}-${String(m+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`;return `<button class="cal-date ${s===localDate()?"today":""} ${s===selectedDate?"selected":""} ${marks.has(s)?"marked":""}" onclick="selectDate('${s}')">${n}</button>`}).join("")}</div></div>`
 }
-function form(title,fields,button,kind){
-return `<div class="card"><h3>${title}</h3><form data-form="${kind}">${fields}<button class="primary" type="submit">＋ ${button}</button></form></div>`;
+function changeMonth(n){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+n,1);render()}
+function selectDate(s){selectedDate=s;render()}
+function itemHTML(kind,x,i,extra=""){
+ let color=kind==="exams"?"yellow":kind==="tasks"?(x.done?"green":""):"";
+ return `<div class="entry"><div class="row"><div class="entry-main"><span class="dot"></span><div><div class="entry-title">${esc(x.title||x.subject||"Запись")}</div><div class="entry-meta">${[x.subject,x.date?dateText(x.date):"",x.time,x.start&&x.end?x.start+"–"+x.end:"",x.room?"каб. "+x.room:"",x.extra].filter(Boolean).map(esc).join(" · ")}</div>${x.priority?`<span class="pill ${x.priority==="Высокий"?"yellow":""}">${esc(x.priority)} приоритет</span>`:""} ${x.done!==undefined?`<span class="pill ${color}">${x.done?"Выполнено":"В процессе"}</span>`:""}</div></div><div class="entry-actions"><button class="soft" onclick="editItem('${kind}',${i})">✎</button><button class="danger" onclick="removeItem('${kind}',${i})">×</button></div></div>${x.description?`<div class="entry-meta" style="margin:8px 0 0 19px">${esc(x.description)}</div>`:""}</div>`
 }
-function list(kind){
-if(!data[kind].length)return `<p class="muted">Пока здесь ничего нет 🌸</p>`;
-return data[kind].map((x,i)=>`<div class="item"><div><b>${esc(x.title)}</b>${x.subject?`<small>${esc(x.subject)}</small>`:""}${x.date?`<small>📅 ${esc(x.date)}</small>`:""}${x.time?`<small>🕒 ${esc(x.time)}</small>`:""}${x.extra?`<small>${esc(x.extra)}</small>`:""}${x.done!==undefined?`<small>${x.done?"✅ Выполнено":"⏳ В процессе"}</small>`:""}</div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="secondary" data-toggle="${kind}" data-id="${i}">${x.done!==undefined?"✓":""}</button><button class="delete" data-delete="${kind}" data-id="${i}">✕</button></div></div>`).join("");
+function listHTML(kind,arr=data[kind]){
+ if(!arr.length)return `<div class="empty"><div>✿</div>Пока здесь пусто</div>`;
+ return arr.map(x=>itemHTML(kind,x,data[kind].indexOf(x))).join("");
 }
-function section(title,kind,fields,button){
-return `<h2>${title}</h2>${form("Добавить",fields,button,kind)}<div class="card">${list(kind)}</div>`;
+function sectionHead(title,kind){return `<div class="section-head"><h3>${title}</h3><button class="add" onclick="openForm('${kind}')">+</button></div>`}
+function todaySchedule(date=selectedDate){
+ let d=weekday(date);
+ return data.schedule.filter(x=>x.date===date||(!x.date&&Number(x.day)===d)).sort((a,b)=>(a.start||a.time||"").localeCompare(b.start||b.time||""));
 }
+function home(){
+ let pending=data.tasks.filter(x=>!x.done),avg=data.grades.length?(data.grades.reduce((s,x)=>s+Number(x.grade||x.extra||0),0)/data.grades.length).toFixed(2):"—";
+ let todayList=todaySchedule(localDate());
+ let soon=[...data.exams,...data.tasks.filter(x=>!x.done)].filter(x=>x.date&&x.date>=localDate()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ return `<div class="card hero"><div class="date">${new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}</div><h1>Всё получится ✿</h1><p>Маленькие шаги — большие результаты.</p></div>
+ <div class="grid2"><div class="stat"><span>Задания к выполнению</span><strong>${pending.length}</strong></div><div class="stat"><span>Средний балл</span><strong>${avg}</strong></div></div>
+ <div class="section-head"><h3>Твой календарь</h3><button class="link" onclick="go('calendar')">Все события →</button></div>${calendarHTML()}
+ <div class="section-head"><h3>${selectedDate===localDate()?"Расписание на сегодня":"Расписание · "+dateText(selectedDate)}</h3><button class="link" onclick="go('schedule')">Всё расписание →</button></div><div class="card">${todayList.length?todayList.map(x=>`<div class="entry"><div class="entry-title">${esc(x.title||x.subject)}</div><div class="entry-meta">${esc(x.start||x.time||"Время не указано")} ${x.end?"– "+esc(x.end):""} ${x.room?"· каб. "+esc(x.room):""}</div></div>`).join(""):'<div class="empty">Пар на этот день пока нет 🌷</div>'}</div>
+ <div class="section-head"><h3>Ближайшие события</h3><button class="link" onclick="go('exams')">Все →</button></div><div class="card">${soon.length?soon.map(x=>`<div class="entry"><div class="entry-title">${esc(x.title)}</div><div class="entry-meta">${dateText(x.date)} · ${esc(x.subject||"")}</div></div>`).join(""):'<div class="empty">Новых событий пока нет</div>'}</div>
+ <div class="section-head"><h3>Мой прогресс</h3><button class="link" onclick="go('tracker')">Трекер →</button></div><div class="card"><div class="row"><b>${data.tracker.filter(x=>x.done).length} из ${data.tracker.length}</b><span class="muted">целей выполнено</span></div><div class="progress"><span style="width:${data.tracker.length?100*data.tracker.filter(x=>x.done).length/data.tracker.length:0}%"></span></div></div>`
+}
+function schedulePage(){
+ let day=selectedWeekDay,arr=data.schedule.filter(x=>Number(x.day)===day||(!x.day&&x.date&&weekday(x.date)===day)).sort((a,b)=>(a.start||a.time||"").localeCompare(b.start||b.time||""));
+ return `<h1>Расписание</h1><p class="muted">Твоя учебная неделя</p><div class="week">${shortDays.map((d,i)=>`<button class="${day===i?"active":""}" onclick="selectedWeekDay=${i};render()">${d}<b>${i+1}</b></button>`).join("")}</div>${sectionHead("Пары · "+days[day],"schedule")}<div class="card">${arr.length?arr.map(x=>itemHTML("schedule",x,data.schedule.indexOf(x))).join(""):'<div class="empty"><div>📚</div>На этот день пары не добавлены</div>'}</div>`
+}
+function tasksPage(){
+ let arr=data.tasks.slice().sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
+ return `<h1>Задания</h1><p class="muted">Не забывай про маленькие шаги</p><div class="grid2"><div class="stat"><span>Всего</span><strong>${arr.length}</strong></div><div class="stat"><span>Выполнено</span><strong>${arr.filter(x=>x.done).length}</strong></div></div>${sectionHead("Мои задания","tasks")}<div class="card">${arr.length?arr.map(x=>{let i=data.tasks.indexOf(x);return `<div class="entry"><div class="row"><div style="flex:1"><div class="entry-title">${esc(x.title)}</div><div class="entry-meta">${esc(x.subject||"")} ${x.date?"· до "+dateText(x.date):""}</div><span class="pill ${x.priority==="Высокий"?"yellow":""}">${esc(x.priority||"Обычный")}</span></div><button class="soft" onclick="toggleTask(${i})">${x.done?"↶":"✓"}</button></div><div class="entry-actions" style="justify-content:flex-end;margin-top:7px"><button class="soft" onclick="editItem('tasks',${i})">Изменить</button><button class="danger" onclick="removeItem('tasks',${i})">Удалить</button></div></div>`}).join(""):'<div class="empty">Заданий пока нет</div>'}</div>`
+}
+function examsPage(){return `<h1>Контрольные и зачёты</h1><p class="muted">Все важные даты в одном месте</p>${sectionHead("Мои события","exams")}<div class="card">${listHTML("exams",data.exams.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")))}</div>`}
+function gradesPage(){
+ let avg=data.grades.length?(data.grades.reduce((s,x)=>s+Number(x.grade||x.extra||0),0)/data.grades.length).toFixed(2):"—";
+ return `<h1>Успеваемость</h1><div class="card hero"><span class="muted">Твой средний балл</span><h1>${avg}</h1><p>${data.grades.length} оценок добавлено</p></div>${sectionHead("История оценок","grades")}<div class="card">${listHTML("grades")}</div>`
+}
+function morePage(){return `<h1>Ещё</h1><p class="muted">Дополнительные инструменты для учёбы</p><div class="card">${[["notes","✎","Заметки","Твои записи и идеи"],["tracker","✿","Учебный трекер","Цели и прогресс"],["calendar","▦","Календарь","Все события по датам"],["bus","🚌","Автобусы","Маршруты и отправления"]].map(x=>`<div class="entry row" onclick="go('${x[0]}')" style="cursor:pointer"><div class="entry-main"><span style="font-size:21px">${x[1]}</span><div><b>${x[2]}</b><div class="entry-meta">${x[3]}</div></div></div><span>›</span></div>`).join("")}</div>`}
+function notesPage(){return `<h1>Заметки</h1><input class="search" id="noteSearch" placeholder="Поиск по заметкам..." oninput="filterNotes(this.value)">${sectionHead("Мои заметки","notes")}<div class="card" id="noteList">${listHTML("notes")}</div>`}
+function trackerPage(){return `<h1>Учебный трекер</h1><p class="muted">Ставь цели и отмечай свой прогресс</p>${sectionHead("Мои цели","tracker")}<div class="card">${data.tracker.length?data.tracker.map(x=>{let i=data.tracker.indexOf(x);return `<div class="entry row"><div style="flex:1"><b>${esc(x.title)}</b><div class="entry-meta">${dateText(x.date)} ${esc(x.extra||"")}</div><span class="pill ${x.done?"green":""}">${x.done?"Выполнено":"В процессе"}</span></div><button class="soft" onclick="toggleTracker(${i})">${x.done?"↶":"✓"}</button><button class="danger" onclick="removeItem('tracker',${i})">×</button></div>`}).join(""):'<div class="empty">Добавь свою первую учебную цель ✿</div>'}</div>`}
+function calendarPage(){return `<h1>Календарь</h1><p class="muted">Планируй учёбу и важные события</p>${calendarHTML()}${sectionHead("События на "+dateText(selectedDate),"calendar")}<div class="card">${[...data.calendar,...data.exams,...data.tasks.filter(x=>!x.done)].filter(x=>x.date===selectedDate).map(x=>`<div class="entry"><b>${esc(x.title)}</b><div class="entry-meta">${esc(x.subject||"")}</div></div>`).join("")||'<div class="empty">На эту дату ничего не запланировано</div>'}</div>`}
+function busPage(){return `<h1>Автобусы</h1><p class="muted">Сохраняй нужные маршруты и время</p>${sectionHead("Мои маршруты","bus")}<div class="card">${listHTML("bus")}</div><p class="muted">Расписание здесь добавляется вручную и не обновляется автоматически.</p>`}
 function render(){
-nav.innerHTML=sections.map(([id,ico,name])=>`<button class="${page===id?"active":""}" data-page="${id}"><span>${ico}</span>${name}</button>`).join("");
-if(page==="home"){
-app.innerHTML=`<h2>Привет! 🌸</h2><div class="card"><h3>Сегодня — ${new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</h3><p class="muted">Пусть учёба сегодня будет продуктивной!</p></div><div class="grid"><div class="stat"><b>${data.schedule.length}</b><small>Пар добавлено</small></div><div class="stat"><b>${data.tasks.filter(x=>!x.done).length}</b><small>Заданий ожидают</small></div><div class="stat"><b>${data.exams.length}</b><small>Контрольных</small></div><div class="stat"><b>${data.grades.length}</b><small>Оценок</small></div></div><div class="card"><h3>Ближайшие задания</h3>${data.tasks.filter(x=>!x.done).slice(0,3).map(x=>`<p>📝 ${esc(x.title)} <small>${esc(x.date||"")}</small></p>`).join("")||'<p class="muted">Пока всё спокойно!</p>'}</div>`;
+ let content={home,schedule:schedulePage,tasks:tasksPage,exams:examsPage,grades:gradesPage,more:morePage,notes:notesPage,tracker:trackerPage,calendar:calendarPage,bus:busPage};
+ document.getElementById("app").innerHTML=content[page]();
+ document.getElementById("nav").innerHTML=navItems.map(([id,ico,name])=>`<button class="${page===id||(page==="notes"||page==="tracker"||page==="calendar"||page==="bus")&&id==="more"?"active":""}" onclick="go('${id}')"><span class="ico">${ico}</span>${name}</button>`).join("");
 }
-if(page==="schedule")app.innerHTML=section("📚 Расписание", "schedule",field("Название пары","title")+field("Предмет","subject")+field("День или дата","date","text")+field("Время","time"),"Добавить пару");
-if(page==="tasks")app.innerHTML=section("📝 Домашние задания","tasks",field("Задание","title")+field("Предмет","subject")+field("Срок выполнения","date","date")+`<label class="muted">Подробности</label><textarea name="extra"></textarea>`,"Добавить задание");
-if(page==="notes")app.innerHTML=section("💗 Заметки","notes",field("Название","title")+`<label class="muted">Текст заметки</label><textarea name="extra" required></textarea>`,"Сохранить заметку");
-if(page==="exams")app.innerHTML=section("🎓 Контрольные и зачёты","exams",field("Название","title")+field("Предмет","subject")+field("Дата","date","date")+field("Тип (контрольная, зачёт и т.д.)","extra"),"Добавить");
-if(page==="grades"){
-let avg=data.grades.length?(data.grades.reduce((s,x)=>s+Number(x.extra),0)/data.grades.length).toFixed(2):"—";
-app.innerHTML=`<h2>⭐ Успеваемость</h2><div class="stat"><b>${avg}</b><small>Средний балл по добавленным оценкам</small></div>`+form("Добавить оценку",field("Предмет","subject")+field("За что оценка","title")+`<label class="muted">Оценка</label><select name="extra" required><option value="">Выбери оценку</option><option>5</option><option>4</option><option>3</option><option>2</option></select>`,"Добавить оценку","grades")+`<div class="card">${list("grades")}</div>`;
+function fields(kind,x={}){
+ const f=(label,name,type="text",required=false,value="")=>`<label>${label}</label><input name="${name}" type="${type}" value="${esc(x[name]??value)}" ${required?"required":""}>`;
+ const ta=(label,name)=>`<label>${label}</label><textarea name="${name}">${esc(x[name]||"")}</textarea>`;
+ if(kind==="schedule")return `${f("Предмет","title","text",true)}<label>День недели</label><select name="day">${days.map((d,i)=>`<option value="${i}" ${Number(x.day??selectedWeekDay)===i?"selected":""}>${d}</option>`).join("")}</select>${f("Кабинет","room")}${f("Начало","start","time",true)}${f("Окончание","end","time",true)}`;
+ if(kind==="tasks")return `${f("Название задания","title","text",true)}${f("Предмет","subject")}${f("Дата сдачи","date","date")}<label>Приоритет</label><select name="priority">${["Низкий","Обычный","Высокий"].map(v=>`<option ${x.priority===v?"selected":""}>${v}</option>`).join("")}</select>${ta("Описание","description")}`;
+ if(kind==="notes")return `${f("Название заметки","title","text",true)}${ta("Текст заметки","description")}`;
+ if(kind==="exams")return `${f("Название","title","text",true)}${f("Предмет","subject") }<label>Тип</label><select name="type"><option ${x.type==="Контрольная"?"selected":""}>Контрольная</option><option ${x.type==="Зачёт"?"selected":""}>Зачёт</option><option ${x.type==="Экзамен"?"selected":""}>Экзамен</option><option ${x.type==="Другое"?"selected":""}>Другое</option></select>${f("Дата","date","date",true)}${f("Время","time")}${ta("Подготовка / примечания","description")}`;
+ if(kind==="grades")return `${f("Предмет","subject","text",true)}${f("За что оценка","title","text",true)}<label>Оценка</label><select name="grade">${[5,4,3,2].map(n=>`<option value="${n}" ${Number(x.grade||x.extra)===n?"selected":""}>${n}</option>`).join("")}</select>${f("Дата","date","date")}`;
+ if(kind==="tracker")return `${f("Учебная цель","title","text",true)}${f("Дата","date","date")}${ta("Заметка","extra")}`;
+ if(kind==="calendar")return `${f("Название события","title","text",true)}${f("Дата","date","date",true)}${f("Время","time")}${ta("Описание","description")}`;
+ if(kind==="bus")return `${f("Номер / маршрут","title","text",true)}${f("Остановка","subject")}${f("Время отправления","time")}${ta("Примечание","extra")}`;
 }
-if(page==="tracker")app.innerHTML=section("🌷 Учебный трекер","tracker",field("Что планируешь изучить?","title")+field("Дата","date","date")+`<label class="muted">Заметка</label><textarea name="extra"></textarea>`,"Добавить цель");
-if(page==="calendar")app.innerHTML=section("📅 Календарь","calendar",field("Событие","title")+field("Дата","date","date")+field("Время","time")+field("Описание","extra"),"Добавить событие");
-if(page==="bus")app.innerHTML=section("🚌 Расписание автобусов","bus",field("Маршрут / номер автобуса","title")+field("Остановка","subject")+field("Время отправления","time")+field("Дополнительно","extra"),"Добавить рейс");
+function openForm(kind,index=null){
+ editState={kind,index};let x=index===null?{}:data[kind][index];
+ document.getElementById("modalTitle").textContent=index===null?"Новая запись":"Изменить запись";
+ document.getElementById("formFields").innerHTML=fields(kind,x);
+ document.getElementById("modalBg").classList.add("show");
 }
-nav.addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b){page=b.dataset.page;render()}});
-app.addEventListener("submit",e=>{
-let f=e.target.closest("form[data-form]");if(!f)return;
-e.preventDefault();
-let obj=Object.fromEntries(new FormData(f).entries());
-if(!obj.title?.trim())return;
-if(f.dataset.form==="tasks"||f.dataset.form==="tracker")obj.done=false;
-data[f.dataset.form].push(obj);save();
+function closeModal(){document.getElementById("modalBg").classList.remove("show");editState=null}
+function editItem(kind,i){openForm(kind,i)}
+function removeItem(kind,i){if(confirm("Удалить эту запись?")){data[kind].splice(i,1);save()}}
+function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save()}
+function toggleTracker(i){data.tracker[i].done=!data.tracker[i].done;save()}
+document.getElementById("editForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!editState)return;
+ let obj=Object.fromEntries(new FormData(e.target).entries());
+ if(editState.kind==="tasks"&&editState.index!==null)obj.done=data.tasks[editState.index].done;
+ if(editState.kind==="tasks"&&editState.index===null)obj.done=false;
+ if(editState.kind==="tracker"&&editState.index!==null)obj.done=data.tracker[editState.index].done;
+ if(editState.kind==="tracker"&&editState.index===null)obj.done=false;
+ let {kind,index}=editState;
+ if(index===null)data[kind].push(obj);else data[kind][index]={...data[kind][index],...obj};
+ closeModal();save();
 });
-app.addEventListener("click",e=>{
-let d=e.target.closest("[data-delete]");
-if(d){data[d.dataset.delete].splice(Number(d.dataset.id),1);save();return}
-let t=e.target.closest("[data-toggle]");
-if(t){let item=data[t.dataset.toggle][Number(t.dataset.id)];if(item&&item.done!==undefined){item.done=!item.done;save()}else{t.textContent="✓"}}
-});
+function filterNotes(q){
+ let el=document.getElementById("noteList");if(!el)return;
+ let arr=data.notes.filter(x=>(x.title+" "+x.description).toLowerCase().includes(q.toLowerCase()));
+ el.innerHTML=listHTML("notes",arr);
+}
 render();
 </script>
 </body>
